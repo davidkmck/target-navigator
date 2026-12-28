@@ -48,6 +48,26 @@ const modis2DaysAgo = L.tileLayer(
   }
 );
 
+// 1. Guaranteed static NASA layer (no date, always works)
+const nasaBlueMarble = L.tileLayer(
+  'https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_NextGeneration/default/GoogleMapsCompatible_Level8/{z}/{y}/{x}.jpg',
+  {
+    maxNativeZoom: 8,
+    maxZoom: 18,
+    attribution: 'Imagery &copy; NASA GIBS'
+  }
+);
+
+// 2. MODIS Terra 3 days ago (guaranteed processed date)
+const modis3DaysAgo = L.tileLayer(
+  `https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/${getUTCDateString(3)}/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg`,
+  {
+    maxNativeZoom: 9,
+    maxZoom: 18,
+    attribution: 'Imagery &copy; NASA GIBS'
+  }
+);
+
 // 2. Initialize Leaflet map focused over Western Russia & Occupied Territories ONCE
 const map = L.map('map', {
   center: [48.5, 38.0],
@@ -70,7 +90,9 @@ const baseMaps = {
     "OpenStreetMap": openStreetMap,
     "NASA Live (Today)": nasaToday,
     "NASA Live (Yesterday)": nasaYesterday,
-    "MODIS (2 Days Ago)": modis2DaysAgo
+    "MODIS (2 Days Ago)": modis2DaysAgo,
+    "MODIS (3 Days Ago)": modis3DaysAgo,
+    "NASA Blue Marble": nasaBlueMarble
 };
 
 // 4. Add the layer control to the map
