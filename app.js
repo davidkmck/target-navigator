@@ -68,6 +68,18 @@ const modis3DaysAgo = L.tileLayer(
   }
 );
 
+
+// Live Thermal Anomalies / Fires Overlay (transparent PNG on top of Esri/Google)
+const nasaFires = L.tileLayer(
+  `https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_SNPP_Thermal_Anomalies_375m_Day/default/${getUTCDateString(1)}/GoogleMapsCompatible_Level9/{z}/{y}/{x}.png`,
+  {
+    maxNativeZoom: 9,
+    maxZoom: 18,
+    opacity: 0.9,
+    attribution: 'Thermal &copy; NASA GIBS'
+  }
+);
+
 // 2. Initialize Leaflet map focused over Western Russia & Occupied Territories ONCE
 const map = L.map('map', {
   center: [48.5, 38.0],
@@ -96,8 +108,12 @@ const baseMaps = {
 };
 
 // 4. Add the layer control to the map
-L.control.layers(baseMaps).addTo(map);
+const overlays = {
+  "Boundaries & Labels": bordersAndLabels,
+  "NASA Heat / Fires (Yesterday)": nasaFires
+};
 
+L.control.layers(baseMaps, overlays).addTo(map);
 
 // 5. Boundaries & City Labels Layer (Overlay)
 const bordersAndLabels = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {
