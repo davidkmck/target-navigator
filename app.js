@@ -97,8 +97,7 @@ const baseMaps = {
     "NASA Live (Today)": nasaToday,
     "NASA Live (Yesterday)": nasaYesterday,
     "MODIS (2 Days Ago)": modis2DaysAgo,
-    "MODIS (3 Days Ago)": modis3DaysAgo,
-    "NASA Blue Marble": nasaBlueMarble
+    "MODIS (3 Days Ago)": modis3DaysAgo
 };
 
 // 4. Boundaries & City Labels Layer (Overlay)
