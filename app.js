@@ -3,7 +3,7 @@ const esriSatellite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/s
     attribution: 'Tiles &copy; Esri'
 });
 
-const googleSatellite = L.tileLayer('http://{s}.google.com/vt/lyrs=s&x={x}&y={y}&z={z}', {
+const googleSatellite = L.tileLayer('https://{s}.google.com/vt/lyrs=s&x={x}&y={y}&z={z}', {
     maxZoom: 20,
     subdomains: ['mt0', 'mt1', 'mt2', 'mt3'],
     attribution: 'Tiles &copy; Google'
@@ -21,6 +21,7 @@ const yesterday = new Date(now);
 yesterday.setUTCDate(yesterday.getUTCDate() - 1);
 const yesterdayUTC = yesterday.toISOString().split('T')[0];
 
+
 // Helper to format YYYY-MM-DD (UTC) offset by days
 function getUTCDateString(daysAgo = 0) {
   const d = new Date();
@@ -28,24 +29,33 @@ function getUTCDateString(daysAgo = 0) {
   return d.toISOString().split('T')[0];
 }
 
-// NASA GIBS True-Color Daily Imagery (No API key required)
 const nasaToday = L.tileLayer(
-  `https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_SNPP_CorrectedReflectance_TrueColor/default/${todayUTC}/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg`,
-  {
-    maxNativeZoom: 9,   // Prevents broken tiles when zooming past level 9
-    maxZoom: 18,
-    attribution: 'Imagery &copy; NASA GIBS'
-  }
-);
-
-const nasaYesterday = L.tileLayer(
-  `https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_SNPP_CorrectedReflectance_TrueColor/default/${yesterdayUTC}/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg`,
+  `https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_SNPP_CorrectedReflectance_TrueColor/default/${getUTCDateString(0)}/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg`,
   {
     maxNativeZoom: 9,
     maxZoom: 18,
     attribution: 'Imagery &copy; NASA GIBS'
   }
 );
+
+const nasaYesterday = L.tileLayer(
+  `https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_SNPP_CorrectedReflectance_TrueColor/default/${getUTCDateString(1)}/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg`,
+  {
+    maxNativeZoom: 9,
+    maxZoom: 18,
+    attribution: 'Imagery &copy; NASA GIBS'
+  }
+);
+
+const modis2DaysAgo = L.tileLayer(
+  `https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/${getUTCDateString(2)}/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg`,
+  {
+    maxNativeZoom: 9,
+    maxZoom: 18,
+    attribution: 'Imagery &copy; NASA GIBS'
+  }
+);
+///
 
 // 2. Initialize Leaflet map focused over Western Russia & Occupied Territories ONCE
 const map = L.map('map', {
