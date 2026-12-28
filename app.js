@@ -107,7 +107,15 @@ const baseMaps = {
     "NASA Blue Marble": nasaBlueMarble
 };
 
-// 4. Add the layer control to the map
+// 4. Boundaries & City Labels Layer (Overlay)
+const bordersAndLabels = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {
+  attribution: 'Labels &copy; Esri',
+  maxZoom: 18,
+  pane: 'overlayPane'
+}).addTo(map);
+
+
+// 5. Add the layer control to the map
 const overlays = {
   "Boundaries & Labels": bordersAndLabels,
   "NASA Heat / Fires (Yesterday)": nasaFires
@@ -115,12 +123,6 @@ const overlays = {
 
 L.control.layers(baseMaps, overlays).addTo(map);
 
-// 5. Boundaries & City Labels Layer (Overlay)
-const bordersAndLabels = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {
-  attribution: 'Labels &copy; Esri',
-  maxZoom: 18,
-  pane: 'overlayPane'
-}).addTo(map);
 
 // --- Layer Groups ---
 const layerGroups = {
