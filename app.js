@@ -21,6 +21,13 @@ const yesterday = new Date(now);
 yesterday.setUTCDate(yesterday.getUTCDate() - 1);
 const yesterdayUTC = yesterday.toISOString().split('T')[0];
 
+// Helper to format YYYY-MM-DD (UTC) offset by days
+function getUTCDateString(daysAgo = 0) {
+  const d = new Date();
+  d.setUTCDate(d.getUTCDate() - daysAgo);
+  return d.toISOString().split('T')[0];
+}
+
 // NASA GIBS True-Color Daily Imagery (No API key required)
 const nasaToday = L.tileLayer(
   `https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_SNPP_CorrectedReflectance_TrueColor/default/${todayUTC}/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg`,
