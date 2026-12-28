@@ -126,5 +126,25 @@ const STRATEGIC_LANDMARKS = [
   { name: "Novo-Ogaryovo", lat: 55.7335, lon: 37.1982, type: "palace", status: "Official Presidential Residence" },
   { name: "Bocharov Ruchey", lat: 43.6166, lon: 39.7027, type: "palace", status: "Presidential Summer Residence (Sochi)" },
   { name: "Milovka Estate (Dmitry Medvedev)", lat: 57.4652, lon: 41.4691, type: "palace", status: "Oligarch / Insider Estate (Ples)" },
-  { name: "Rotenberg Mansions (Odintsovo)", lat: 55.7478, lon: 37.2243, type: "palace", status: "Oligarch / Insider Estate (Rublyovka)" }
+  { name: "Rotenberg Mansions (Odintsovo)", lat: 55.7478, lon: 37.2243, type: "palace", status: "Oligarch / Insider Estate (Rublyovka)" },
+
+  // Additional Drones / UAVs
+  { name: "Kupol Electromechanical Plant (Izhevsk - Garpiya Drones / Tor SAM)", lat: 56.8669, lon: 53.2089, type: "industrial", status: "UAV & Air Defense Production" },
+  { name: "Kronstadt UAV Plant (Dubna - Orion Drones)", lat: 56.7375, lon: 37.1611, type: "industrial", status: "UAV Assembly Line" },
+  { name: "Special Technology Center (STC - St. Petersburg - Orlan UAVs)", lat: 59.9889, lon: 30.3519, type: "industrial", status: "Reconnaissance UAVs" },
+
+  // Additional Missiles & Cruise Missiles
+  { name: "Novator Design Bureau (Yekaterinburg - Kalibr/Iskander-K)", lat: 56.8906, lon: 60.5986, type: "industrial", status: "Cruise Missile Production" },
+  { name: "MKB Raduga (Dubna - Kh-101/Kh-555 Missiles)", lat: 56.7278, lon: 37.1292, type: "industrial", status: "Air-Launched Cruise Missiles" },
+
+  // Additional Explosives & Propellants
+  { name: "Kazan Gunpowder Plant (Kazan)", lat: 55.8264, lon: 49.0519, type: "industrial", status: "Propellants & Gunpowder" },
+  { name: "Biysk Oleum Plant (Biysk - Explosives)", lat: 52.5364, lon: 85.1583, type: "industrial", status: "Explosives & Solid Propellants" },
+  { name: "Aleksin Chemical Plant (Tula - Propellants)", lat: 54.5139, lon: 37.0650, type: "industrial", status: "Smokeless Powder & Propellants" },
+
+  // Military Optics, Radar & EW
+  { name: "Zagorsk Optical-Mechanical Plant (Sergiyev Posad)", lat: 56.3114, lon: 38.1336, type: "hybrid", status: "Military Optics & Targeting" },
+  { name: "Concern Sozvezdie (Voronezh - EW & Comms)", lat: 51.6789, lon: 39.2053, type: "hybrid", status: "Electronic Warfare & Comms" }
+
+  
 ];
