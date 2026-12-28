@@ -1,3 +1,4 @@
+
 // 1. Define your different base tile layers FIRST
 const esriSatellite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
     attribution: 'Tiles &copy; Esri'
@@ -12,8 +13,6 @@ const googleSatellite = L.tileLayer('https://{s}.google.com/vt/lyrs=s&x={x}&y={y
 const openStreetMap = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
     attribution: '&copy; OpenStreetMap contributors'
 });
-
-
 
 // Helper to format YYYY-MM-DD (UTC) offset by days
 function getUTCDateString(daysAgo = 0) {
@@ -48,7 +47,6 @@ const modis2DaysAgo = L.tileLayer(
     attribution: 'Imagery &copy; NASA GIBS'
   }
 );
-///
 
 // 2. Initialize Leaflet map focused over Western Russia & Occupied Territories ONCE
 const map = L.map('map', {
@@ -77,6 +75,7 @@ const baseMaps = {
 
 // 4. Add the layer control to the map
 L.control.layers(baseMaps).addTo(map);
+
 
 // 5. Boundaries & City Labels Layer (Overlay)
 const bordersAndLabels = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {
