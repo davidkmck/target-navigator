@@ -1,4 +1,3 @@
-
 // 1. Define your different base tile layers FIRST
 const esriSatellite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
     attribution: 'Tiles &copy; Esri'
@@ -13,6 +12,9 @@ const googleSatellite = L.tileLayer('https://{s}.google.com/vt/lyrs=s&x={x}&y={y
 const openStreetMap = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
     attribution: '&copy; OpenStreetMap contributors'
 });
+
+// 1x1 transparent PNG data URI for missing NASA GIBS tiles
+const TRANSPARENT_TILE = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=';
 
 // Safe date helper: use local date so evenings don't jump ahead to tomorrow UTC
 function getDateString(daysAgo = 0) {
@@ -29,15 +31,26 @@ const nasaToday = L.tileLayer(
   {
     maxNativeZoom: 9,
     maxZoom: 18,
+    errorTileUrl: TRANSPARENT_TILE,
     attribution: 'Imagery &copy; NASA GIBS'
   }
 );
+
+// Automatically fall back to yesterday's tile if today's tile fails to load
+nasaToday.on('tileerror', (e) => {
+  const tile = e.tile;
+  if (!tile.dataset.fallbackTried) {
+    tile.dataset.fallbackTried = 'true';
+    tile.src = tile.src.replace(getDateString(0), getDateString(1));
+  }
+});
 
 const nasaYesterday = L.tileLayer(
   `https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_SNPP_CorrectedReflectance_TrueColor/default/${getDateString(1)}/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg`,
   {
     maxNativeZoom: 9,
     maxZoom: 18,
+    errorTileUrl: TRANSPARENT_TILE,
     attribution: 'Imagery &copy; NASA GIBS'
   }
 );
@@ -47,29 +60,29 @@ const modis2DaysAgo = L.tileLayer(
   {
     maxNativeZoom: 9,
     maxZoom: 18,
+    errorTileUrl: TRANSPARENT_TILE,
     attribution: 'Imagery &copy; NASA GIBS'
   }
 );
-
-
 
 const modis3DaysAgo = L.tileLayer(
   `https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/${getDateString(3)}/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg`,
   {
     maxNativeZoom: 9,
     maxZoom: 18,
+    errorTileUrl: TRANSPARENT_TILE,
     attribution: 'Imagery &copy; NASA GIBS'
   }
 );
 
-
-// Fix: Thermal Anomalies uses Level8, not Level9
+// Thermal Anomalies uses Level8, not Level9
 const nasaFires = L.tileLayer(
   `https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_SNPP_Thermal_Anomalies_375m_Day/default/${getDateString(1)}/GoogleMapsCompatible_Level8/{z}/{y}/{x}.png`,
   {
     maxNativeZoom: 8,
     maxZoom: 18,
     opacity: 0.9,
+    errorTileUrl: TRANSPARENT_TILE,
     attribution: 'Thermal &copy; NASA GIBS'
   }
 );
@@ -107,7 +120,6 @@ const bordersAndLabels = L.tileLayer('https://server.arcgisonline.com/ArcGIS/res
   pane: 'overlayPane'
 }).addTo(map);
 
-
 // 5. Add the layer control to the map
 const overlays = {
   "Boundaries & Labels": bordersAndLabels,
@@ -115,7 +127,6 @@ const overlays = {
 };
 
 L.control.layers(baseMaps, overlays).addTo(map);
-
 
 // --- Layer Groups ---
 const layerGroups = {
@@ -127,7 +138,7 @@ const layerGroups = {
   hybrid: L.layerGroup().addTo(map),
   leadership: L.layerGroup().addTo(map),
   biochemical: L.layerGroup().addTo(map),
-  palace: L.layerGroup().addTo(map) 
+  palace: L.layerGroup().addTo(map)
 };
 
 function loadStrategicLandmarks() {
@@ -154,7 +165,7 @@ function loadStrategicLandmarks() {
     else if (site.type === 'hybrid') iconEmoji = '⚙️';
     else if (site.type === 'leadership') iconEmoji = '🏛️';
     else if (site.type === 'biochemical') iconEmoji = '☣️';
-    else if (site.type === 'palace') iconEmoji = '🏰'; 
+    else if (site.type === 'palace') iconEmoji = '🏰';
 
     const icon = L.divIcon({
       className: 'landmark-marker',
@@ -196,15 +207,15 @@ function loadStrategicLandmarks() {
 function setAllLayers(state) {
     // Select all checkboxes used for map layers
     const checkboxes = document.querySelectorAll('input[type="checkbox"][id^="toggle-"]');
-    
+
     checkboxes.forEach(box => {
         // Only trigger an update if the checkbox is actually changing
         if (box.checked !== state) {
             box.checked = state;
-            
+
             // Extract the category name from the ID
             const layerType = box.id.replace('toggle-', '');
-            
+
             // Call your existing layer toggle function
             if (typeof toggleLayer === 'function') {
                 toggleLayer(layerType);
@@ -219,7 +230,7 @@ window.setAllLayers = setAllLayers;
 map.on('click', (e) => {
   const lat = e.latlng.lat.toFixed(5);
   const lng = e.latlng.lng.toFixed(5);
-  
+
   const coordsInput = document.getElementById('gps-coords');
   if (coordsInput) {
     coordsInput.value = `${lat}, ${lng}`;
@@ -230,7 +241,7 @@ map.on('click', (e) => {
 function toggleHudPanel() {
   const controls = document.getElementById('hud-controls');
   const toggleBtn = document.getElementById('hud-toggle-btn');
-  
+
   if (controls) {
     controls.classList.toggle('minimized');
     const isMinimized = controls.classList.contains('minimized');
@@ -300,14 +311,14 @@ async function handleSearch() {
 
     // 1. Check existing STRATEGIC_LANDMARKS first
     if (typeof STRATEGIC_LANDMARKS !== 'undefined') {
-        const localMatch = STRATEGIC_LANDMARKS.find(site => 
+        const localMatch = STRATEGIC_LANDMARKS.find(site =>
             site.name.toLowerCase().includes(query.toLowerCase())
         );
 
         if (localMatch) {
             // Local match found! Fly to it.
             map.flyTo([localMatch.lat, localMatch.lon], 14, { animate: true, duration: 1.2 });
-            return; 
+            return;
         }
     }
 
