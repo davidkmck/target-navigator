@@ -78,7 +78,8 @@ const baseMaps = {
     "Google Satellite": googleSatellite,
     "OpenStreetMap": openStreetMap,
     "NASA Live (Today)": nasaToday,
-    "NASA Live (Yesterday)": nasaYesterday
+    "NASA Live (Yesterday)": nasaYesterday,
+    "MODIS (2 Days Ago)": modis2DaysAgo
 };
 
 // 4. Add the layer control to the map
