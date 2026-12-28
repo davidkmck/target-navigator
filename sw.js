@@ -1,4 +1,4 @@
-const CACHE_NAME = 'target-navigator-v12';
+const CACHE_NAME = 'target-navigator-v13';
 
 // Assets to cache immediately on install
 const PRECACHE_ASSETS = [
