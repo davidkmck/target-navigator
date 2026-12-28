@@ -13,13 +13,6 @@ const openStreetMap = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y
     attribution: '&copy; OpenStreetMap contributors'
 });
 
-// Get today's and yesterday's dates in YYYY-MM-DD (UTC)
-const now = new Date();
-const todayUTC = now.toISOString().split('T')[0];
-
-const yesterday = new Date(now);
-yesterday.setUTCDate(yesterday.getUTCDate() - 1);
-const yesterdayUTC = yesterday.toISOString().split('T')[0];
 
 
 // Helper to format YYYY-MM-DD (UTC) offset by days
