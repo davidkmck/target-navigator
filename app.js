@@ -14,15 +14,18 @@ const openStreetMap = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y
     attribution: '&copy; OpenStreetMap contributors'
 });
 
-// Helper to format YYYY-MM-DD (UTC) offset by days
-function getUTCDateString(daysAgo = 0) {
+// Safe date helper: use local date so evenings don't jump ahead to tomorrow UTC
+function getDateString(daysAgo = 0) {
   const d = new Date();
-  d.setUTCDate(d.getUTCDate() - daysAgo);
-  return d.toISOString().split('T')[0];
+  d.setDate(d.getDate() - daysAgo);
+  const year = d.getFullYear();
+  const month = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
 }
 
 const nasaToday = L.tileLayer(
-  `https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_SNPP_CorrectedReflectance_TrueColor/default/${getUTCDateString(0)}/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg`,
+  `https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_SNPP_CorrectedReflectance_TrueColor/default/${getDateString(0)}/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg`,
   {
     maxNativeZoom: 9,
     maxZoom: 18,
@@ -31,7 +34,7 @@ const nasaToday = L.tileLayer(
 );
 
 const nasaYesterday = L.tileLayer(
-  `https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_SNPP_CorrectedReflectance_TrueColor/default/${getUTCDateString(1)}/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg`,
+  `https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_SNPP_CorrectedReflectance_TrueColor/default/${getDateString(1)}/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg`,
   {
     maxNativeZoom: 9,
     maxZoom: 18,
@@ -40,7 +43,7 @@ const nasaYesterday = L.tileLayer(
 );
 
 const modis2DaysAgo = L.tileLayer(
-  `https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/${getUTCDateString(2)}/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg`,
+  `https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/${getDateString(2)}/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg`,
   {
     maxNativeZoom: 9,
     maxZoom: 18,
@@ -48,32 +51,23 @@ const modis2DaysAgo = L.tileLayer(
   }
 );
 
-// 1. Guaranteed static NASA layer (no date, always works)
-const nasaBlueMarble = L.tileLayer(
-  'https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_NextGeneration/default/GoogleMapsCompatible_Level8/{z}/{y}/{x}.jpg',
+
+
+const modis3DaysAgo = L.tileLayer(
+  `https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/${getDateString(3)}/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg`,
+  {
+    maxNativeZoom: 9,
+    maxZoom: 18,
+    attribution: 'Imagery &copy; NASA GIBS'
+  }
+);
+
+
+// Fix: Thermal Anomalies uses Level8, not Level9
+const nasaFires = L.tileLayer(
+  `https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_SNPP_Thermal_Anomalies_375m_Day/default/${getDateString(1)}/GoogleMapsCompatible_Level8/{z}/{y}/{x}.png`,
   {
     maxNativeZoom: 8,
-    maxZoom: 18,
-    attribution: 'Imagery &copy; NASA GIBS'
-  }
-);
-
-// 2. MODIS Terra 3 days ago (guaranteed processed date)
-const modis3DaysAgo = L.tileLayer(
-  `https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/${getUTCDateString(3)}/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg`,
-  {
-    maxNativeZoom: 9,
-    maxZoom: 18,
-    attribution: 'Imagery &copy; NASA GIBS'
-  }
-);
-
-
-// Live Thermal Anomalies / Fires Overlay (transparent PNG on top of Esri/Google)
-const nasaFires = L.tileLayer(
-  `https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_SNPP_Thermal_Anomalies_375m_Day/default/${getUTCDateString(1)}/GoogleMapsCompatible_Level9/{z}/{y}/{x}.png`,
-  {
-    maxNativeZoom: 9,
     maxZoom: 18,
     opacity: 0.9,
     attribution: 'Thermal &copy; NASA GIBS'
