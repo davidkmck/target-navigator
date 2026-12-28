@@ -26,8 +26,8 @@ function getDateString(daysAgo = 0) {
   return `${year}-${month}-${day}`;
 }
 
-const nasaToday = L.tileLayer(
-  `https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_SNPP_CorrectedReflectance_TrueColor/default/${getDateString(0)}/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg`,
+const nasaLatest = L.tileLayer(
+  'https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_SNPP_CorrectedReflectance_TrueColor/default/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg',
   {
     maxNativeZoom: 9,
     maxZoom: 18,
@@ -36,44 +36,6 @@ const nasaToday = L.tileLayer(
   }
 );
 
-// Automatically fall back to yesterday's tile if today's tile fails to load
-nasaToday.on('tileerror', (e) => {
-  const tile = e.tile;
-  if (!tile.dataset.fallbackTried) {
-    tile.dataset.fallbackTried = 'true';
-    tile.src = tile.src.replace(getDateString(0), getDateString(1));
-  }
-});
-
-const nasaYesterday = L.tileLayer(
-  `https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_SNPP_CorrectedReflectance_TrueColor/default/${getDateString(1)}/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg`,
-  {
-    maxNativeZoom: 9,
-    maxZoom: 18,
-    errorTileUrl: TRANSPARENT_TILE,
-    attribution: 'Imagery &copy; NASA GIBS'
-  }
-);
-
-const modis2DaysAgo = L.tileLayer(
-  `https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/${getDateString(2)}/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg`,
-  {
-    maxNativeZoom: 9,
-    maxZoom: 18,
-    errorTileUrl: TRANSPARENT_TILE,
-    attribution: 'Imagery &copy; NASA GIBS'
-  }
-);
-
-const modis3DaysAgo = L.tileLayer(
-  `https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/MODIS_Terra_CorrectedReflectance_TrueColor/default/${getDateString(3)}/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg`,
-  {
-    maxNativeZoom: 9,
-    maxZoom: 18,
-    errorTileUrl: TRANSPARENT_TILE,
-    attribution: 'Imagery &copy; NASA GIBS'
-  }
-);
 
 // Thermal Anomalies uses Level8, not Level9
 const nasaFires = L.tileLayer(
@@ -107,10 +69,7 @@ const baseMaps = {
     "Esri World Imagery": esriSatellite,
     "Google Satellite": googleSatellite,
     "OpenStreetMap": openStreetMap,
-    "NASA Live (Today)": nasaToday,
-    "NASA Live (Yesterday)": nasaYesterday,
-    "MODIS (2 Days Ago)": modis2DaysAgo,
-    "MODIS (3 Days Ago)": modis3DaysAgo
+    "NASA Latest": nasaLatest
 };
 
 // 4. Boundaries & City Labels Layer (Overlay)
