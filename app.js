@@ -13,6 +13,33 @@ const openStreetMap = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y
     attribution: '&copy; OpenStreetMap contributors'
 });
 
+// Get today's and yesterday's dates in YYYY-MM-DD (UTC)
+const now = new Date();
+const todayUTC = now.toISOString().split('T')[0];
+
+const yesterday = new Date(now);
+yesterday.setUTCDate(yesterday.getUTCDate() - 1);
+const yesterdayUTC = yesterday.toISOString().split('T')[0];
+
+// NASA GIBS True-Color Daily Imagery (No API key required)
+const nasaToday = L.tileLayer(
+  `https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_SNPP_CorrectedReflectance_TrueColor/default/${todayUTC}/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg`,
+  {
+    maxNativeZoom: 9,   // Prevents broken tiles when zooming past level 9
+    maxZoom: 18,
+    attribution: 'Imagery &copy; NASA GIBS'
+  }
+);
+
+const nasaYesterday = L.tileLayer(
+  `https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_SNPP_CorrectedReflectance_TrueColor/default/${yesterdayUTC}/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg`,
+  {
+    maxNativeZoom: 9,
+    maxZoom: 18,
+    attribution: 'Imagery &copy; NASA GIBS'
+  }
+);
+
 // 2. Initialize Leaflet map focused over Western Russia & Occupied Territories ONCE
 const map = L.map('map', {
   center: [48.5, 38.0],
@@ -32,8 +59,13 @@ const map = L.map('map', {
 const baseMaps = {
     "Esri World Imagery": esriSatellite,
     "Google Satellite": googleSatellite,
-    "OpenStreetMap": openStreetMap
+    "OpenStreetMap": openStreetMap,
+    "NASA Live (Today)": nasaToday,
+    "NASA Live (Yesterday)": nasaYesterday
 };
+
+// 4. Add the layer control to the map
+L.control.layers(baseMaps).addTo(map);
 
 // 4. Add the layer control to the map
 L.control.layers(baseMaps).addTo(map);
