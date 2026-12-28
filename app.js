@@ -67,9 +67,6 @@ const baseMaps = {
 // 4. Add the layer control to the map
 L.control.layers(baseMaps).addTo(map);
 
-// 4. Add the layer control to the map
-L.control.layers(baseMaps).addTo(map);
-
 // 5. Boundaries & City Labels Layer (Overlay)
 const bordersAndLabels = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {
   attribution: 'Labels &copy; Esri',
