@@ -9,10 +9,9 @@ const STRATEGIC_LANDMARKS = [
   { name: "Kacha Naval Air Station", lat: 44.7797, lon: 33.5714, type: "naval", status: "Occupied Crimea" },
   { name: "Simferopol International Airport (Military Use)", lat: 45.0522, lon: 33.9753, type: "airfield", status: "Occupied Crimea" },
 
-  // Occupied Zaporizhzhia & Kherson
+  // Occupied Zaporizhzhia
   { name: "Melitopol Air Base", lat: 46.8800, lon: 35.3050, type: "airfield", status: "Occupied Zaporizhzhia" },
   { name: "Berdyansk Airfield / Port Logistics Base", lat: 46.8142, lon: 36.7583, type: "naval", status: "Occupied Zaporizhzhia" },
-  { name: "Chornobaivka / Kherson Airport Hub", lat: 46.6739, lon: 32.5064, type: "military", status: "Occupied Kherson Hub" },
 
   // Occupied Donbas (Donetsk & Luhansk)
   { name: "Donetsk International Airport (Ru Base Ops)", lat: 48.0736, lon: 37.7397, type: "military", status: "Occupied Donetsk" },
@@ -43,16 +42,48 @@ const STRATEGIC_LANDMARKS = [
   { name: "GRU 22nd Spetsnaz Brigade Base (Stepnoy)", lat: 47.3072, lon: 39.8731, type: "training", status: "Russian Federation" },
   { name: "GRU 10th Spetsnaz Brigade Base (Molkino)", lat: 44.6292, lon: 39.1350, type: "training", status: "Russian Federation" },
 
-  // ================= MILITARY-INDUSTRIAL & HYBRID LANDMARKS =================
+  // ================= MILITARY-INDUSTRIAL (ROCKETS, DRONES, EXPLOSIVES, ENGINES, SEMICONDUCTORS, AIRFRAMES) =================
+  // Armor, Missiles & Rockets
   { name: "Votkinsk Machine Building Plant (Iskander/ICBM)", lat: 57.0506, lon: 54.0017, type: "industrial", status: "Missile Production" },
   { name: "Uralvagonzavod (Nizhny Tagil - Tank Production)", lat: 57.9069, lon: 60.0864, type: "industrial", status: "Armor Manufacturing" },
   { name: "Kurganmashzavod (Kurgan - BMP Production)", lat: 55.4514, lon: 65.3211, type: "industrial", status: "Armored Vehicles" },
   { name: "Almaz-Antey Avangard Plant (Moscow - SAM Missiles)", lat: 55.8344, lon: 37.5028, type: "hybrid", status: "Air Defense Assembly" },
+  { name: "Tactical Missiles Corporation (KTRV - Korolev)", lat: 55.9189, lon: 37.8264, type: "industrial", status: "Rockets & Precision Missiles" },
+  { name: "NPO Mashinostroyeniya (Reutov - Cruise/Hypersonic Missiles)", lat: 55.7647, lon: 37.8617, type: "industrial", status: "Missile & Rocket Production" },
+  { name: "NPO Splav (Tula - MLRS Rockets)", lat: 54.1981, lon: 37.6561, type: "industrial", status: "Grad/Smerch/Tornado Rockets" },
+
+  // Drones / UAVs
+  { name: "Alabuga SEZ (Yelabuga - Shahed/Geran Drone Factory)", lat: 55.8236, lon: 52.0558, type: "industrial", status: "UAV / Drone Manufacturing" },
+  { name: "ZALA Aero Group (Izhevsk - Lancet Drones)", lat: 56.8350, lon: 53.2044, type: "industrial", status: "Loitering Munitions / UAVs" },
+
+  // Explosives & Propellants
+  { name: "State Research Institute Kristall (Dzerzhinsk - Explosives)", lat: 56.2411, lon: 43.4356, type: "hybrid", status: "Explosives & Munitions" },
+  { name: "Sverdlov Plant (Dzerzhinsk - High Explosives)", lat: 56.2464, lon: 43.4281, type: "industrial", status: "Explosives & Warheads" },
+  { name: "Tambov Gunpowder Plant (Kotovsk)", lat: 52.5878, lon: 41.5036, type: "industrial", status: "Propellants & Powder" },
+  { name: "Perm Powder Plant (Perm)", lat: 58.0189, lon: 55.9739, type: "industrial", status: "Rocket Propellants & Charges" },
+
+  // Jet Engines
+  { name: "UEC-Saturn (Rybinsk - Jet Engines)", lat: 58.0469, lon: 38.8036, type: "industrial", status: "Gas Turbine & Jet Engines" },
+  { name: "UEC-Klimov (St. Petersburg - Aero/Helicopter Engines)", lat: 60.0369, lon: 30.2511, type: "industrial", status: "Jet & Turboshaft Engines" },
+  { name: "UEC-UMPO (Ufa - Fighter Jet Engines)", lat: 54.7778, lon: 56.0853, type: "industrial", status: "Su-35/Su-57 Engine Production" },
+
+  // Military-Use Semiconductors & Microelectronics
+  { name: "Kremniy El (Bryansk - Military Microelectronics)", lat: 53.2683, lon: 34.3436, type: "industrial", status: "Military Semiconductors" },
+  { name: "Mikron Group (Zelenograd - Semiconductors)", lat: 55.9936, lon: 37.2119, type: "industrial", status: "Integrated Circuits & Chips" },
+  { name: "Angstrem (Zelenograd - Semiconductors)", lat: 55.9917, lon: 37.2186, type: "industrial", status: "Defense Microelectronics" },
+
+  // Airframes & Aerospace Assembly
   { name: "Kazan Aviation Plant (Tupolev Bomber Production)", lat: 55.8561, lon: 49.1239, type: "industrial", status: "Aerospace Assembly" },
   { name: "Ulan-Ude Aviation Plant (Helicopter Production)", lat: 51.8386, lon: 107.7289, type: "industrial", status: "Helicopter Assembly" },
+  { name: "Komsomolsk-on-Amur Aircraft Plant (KnAAZ)", lat: 50.5925, lon: 137.0817, type: "hybrid", status: "Su-57/Su-35 Airframes" },
+  { name: "Irkutsk Aviation Plant (Su-30SM Airframes)", lat: 52.3458, lon: 104.2289, type: "industrial", status: "Fighter Airframe Assembly" },
+  { name: "Novosibirsk Aviation Plant (Chkalov - Su-34 Airframes)", lat: 55.0706, lon: 82.9781, type: "industrial", status: "Su-34 Bomber Airframes" },
+  { name: "Aviastar-SP (Ulyanovsk - Il-76 Transport Airframes)", lat: 54.3983, lon: 48.5903, type: "industrial", status: "Heavy Airlift Airframes" },
+  { name: "Sokol Aircraft Plant (Nizhny Novgorod - MiG Airframes)", lat: 56.3578, lon: 43.8294, type: "industrial", status: "Fighter Airframe Assembly" },
+
+  // Naval Shipyards
   { name: "Sevmash Shipyard (Severodvinsk - Nuclear Submarines)", lat: 64.5772, lon: 39.8281, type: "naval", status: "Naval Shipyard" },
   { name: "Admiralty Shipyards (St. Petersburg - Submarines)", lat: 59.9189, lon: 30.2811, type: "naval", status: "Naval Shipyard" },
-  { name: "State Research Institute Kristall (Dzerzhinsk - Explosives)", lat: 56.2411, lon: 43.4356, type: "hybrid", status: "Explosives & Munitions" },
 
   // ================= SIBERIA & CENTRAL RUSSIA =================
   { name: "Ukrainka Strategic Air Base (Amur Region)", lat: 51.1683, lon: 128.4467, type: "airfield", status: "Tu-95MS Bomber Base" },
@@ -65,7 +96,6 @@ const STRATEGIC_LANDMARKS = [
   // ================= RUSSIAN FAR EAST & PACIFIC =================
   { name: "Petropavlovsk-Kamchatsky Naval Base (Vilyuchinsk)", lat: 52.9231, lon: 158.4839, type: "naval", status: "Pacific Submarine Fleet HQ" },
   { name: "Yelizovo Air Base (Kamchatka)", lat: 53.1678, lon: 158.4539, type: "naval", status: "Pacific Naval Aviation" },
-  { name: "Komsomolsk-on-Amur Aircraft Plant (KnAAZ)", lat: 50.5925, lon: 137.0817, type: "hybrid", status: "Su-57/Su-35 Production" },
   { name: "Fokino Naval Base (Primorsky Krai)", lat: 42.9739, lon: 132.4042, type: "naval", status: "Pacific Fleet Surface Base" },
   { name: "Anadyr Ugolny Airport (Chukotka)", lat: 64.7350, lon: 177.7411, type: "airfield", status: "Arctic Strategic Base" },
 
@@ -83,18 +113,18 @@ const STRATEGIC_LANDMARKS = [
   { name: "Feodosia Oil Depot (Crimea)", lat: 45.0411, lon: 35.3850, type: "petroleum", status: "Occupied Crimea Fuel Hub" },
 
   // ================= BIOLOGICAL & CHEMICAL RESEARCH =================
-    { name: "VECTOR Institute (Koltsovo)", lat: 54.9380, lon: 83.2266, type: "biochemical", status: "Biodefense & Virology Lab" },
-    { name: "48th Central Research Institute (Sergiyev Posad-6)", lat: 56.2575, lon: 38.1150, type: "biochemical", status: "Military Virology Center" },
-    { name: "48th Central Research Institute (Yekaterinburg / Compound 19)", lat: 56.7795, lon: 60.5906, type: "biochemical", status: "Military Bacteriology Center" },
-    { name: "33rd Central Research & Testing Institute (Shikhany)", lat: 52.1167, lon: 47.2000, type: "biochemical", status: "Chemical Weapons Research" },
-    { name: "State Research Center for Applied Microbiology (Obolensk)", lat: 54.9827, lon: 37.2296, type: "biochemical", status: "Bio-Research Facility" },
-    { name: "48th Central Research Institute (Kirov)", lat: 58.6035, lon: 49.6679, type: "biochemical", status: "Military Biological Defense" },
+  { name: "VECTOR Institute (Koltsovo)", lat: 54.9380, lon: 83.2266, type: "biochemical", status: "Biodefense & Virology Lab" },
+  { name: "48th Central Research Institute (Sergiyev Posad-6)", lat: 56.2575, lon: 38.1150, type: "biochemical", status: "Military Virology Center" },
+  { name: "48th Central Research Institute (Yekaterinburg / Compound 19)", lat: 56.7795, lon: 60.5906, type: "biochemical", status: "Military Bacteriology Center" },
+  { name: "33rd Central Research & Testing Institute (Shikhany)", lat: 52.1167, lon: 47.2000, type: "biochemical", status: "Chemical Weapons Research" },
+  { name: "State Research Center for Applied Microbiology (Obolensk)", lat: 54.9827, lon: 37.2296, type: "biochemical", status: "Bio-Research Facility" },
+  { name: "48th Central Research Institute (Kirov)", lat: 58.6035, lon: 49.6679, type: "biochemical", status: "Military Biological Defense" },
 
   // ================= PALACES & LEADERSHIP RESIDENCES =================
-    { name: "Putin's Palace (Cape Idokopas)", lat: 44.4198, lon: 38.2052, type: "palace", status: "Presidential Estate (Gelendzhik)" },
-    { name: "Valdai Presidential Residence", lat: 58.0111, lon: 33.3166, type: "palace", status: "Dolgiye Borody Lake Estate" },
-    { name: "Novo-Ogaryovo", lat: 55.7335, lon: 37.1982, type: "palace", status: "Official Presidential Residence" },
-    { name: "Bocharov Ruchey", lat: 43.6166, lon: 39.7027, type: "palace", status: "Presidential Summer Residence (Sochi)" },
-    { name: "Milovka Estate (Dmitry Medvedev)", lat: 57.4652, lon: 41.4691, type: "palace", status: "Oligarch / Insider Estate (Ples)" },
-    { name: "Rotenberg Mansions (Odintsovo)", lat: 55.7478, lon: 37.2243, type: "palace", status: "Oligarch / Insider Estate (Rublyovka)" }
+  { name: "Putin's Palace (Cape Idokopas)", lat: 44.4198, lon: 38.2052, type: "palace", status: "Presidential Estate (Gelendzhik)" },
+  { name: "Valdai Presidential Residence", lat: 58.0111, lon: 33.3166, type: "palace", status: "Dolgiye Borody Lake Estate" },
+  { name: "Novo-Ogaryovo", lat: 55.7335, lon: 37.1982, type: "palace", status: "Official Presidential Residence" },
+  { name: "Bocharov Ruchey", lat: 43.6166, lon: 39.7027, type: "palace", status: "Presidential Summer Residence (Sochi)" },
+  { name: "Milovka Estate (Dmitry Medvedev)", lat: 57.4652, lon: 41.4691, type: "palace", status: "Oligarch / Insider Estate (Ples)" },
+  { name: "Rotenberg Mansions (Odintsovo)", lat: 55.7478, lon: 37.2243, type: "palace", status: "Oligarch / Insider Estate (Rublyovka)" }
 ];
